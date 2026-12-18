@@ -1,0 +1,25 @@
+[project]
+name = "hackathon"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Abdul Rehman", email = "abdulrehmancsf25@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "langchain>=1.7.0",
+    "langchain-google-genai>=4.6.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
+[project.scripts]
+hackathon = "hackathon:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
