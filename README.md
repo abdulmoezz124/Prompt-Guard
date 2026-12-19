@@ -1,7 +1,10 @@
+Our Hackathon Sponsor: dnotifier-ai
+
 # Prompt Guard (LangChain + Gemini)
 
-An interactive Streamlit web app (`app.py`) and standalone notebook (`prompt-guard-demo.ipynb`) that show how to protect an LLM app from **prompt injection** and **jailbreaks**. It uses LangChain, a local DeBERTa classifier model, and Google Gemini (`gemini-3.5-flash-lite`).
+**🚀 Live Demo:** [https://prompt-guard.streamlit.app/](https://prompt-guard.streamlit.app/) — *Test the 3-layer defense and RAG screener directly in your browser (no setup required).*
 
+An interactive Streamlit web app (`app.py`) and standalone notebook (`prompt-guard-demo.ipynb`) that show how to protect an LLM app from **prompt injection** and **jailbreaks**. It uses LangChain, a local DeBERTa classifier model, and Google Gemini (`gemini-3.5-flash-lite` with automatic fallbacks to `gemini-3.1-flash-lite` and `gemini-3.8-flash`).
 ---
 
 ## 1. What is a prompt guard?
@@ -38,17 +41,21 @@ How the guard decides:
 
 ### One-time setup
 
-1. Install **uv** (Python project manager), if you don't have it:
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/abdulmoezz124/Prompt-Guard.git](https://github.com/abdulmoezz124/Prompt-Guard.git)
+   cd Prompt-Guard
+   ```
+2. Install **uv** (Python project manager), if you don't have it:
    - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-2. Install the dependencies. uv also downloads Python 3.12 if needed:
+3. Install the dependencies. uv also downloads Python 3.12 if needed:
    ```bash
-   cd prompt-guard
    uv sync
    ```
    This creates `prompt-guard/.venv` with the exact versions in `uv.lock` (including Streamlit and PyTorch). It's a large download, so allow a few minutes.
-3. Get a Gemini API key from Google AI Studio (aistudio.google.com → *Get API key*).
-4. Copy the template and put your key in it:
+4. Get a Gemini API key from Google AI Studio (aistudio.google.com → *Get API key*).
+5. Copy the template and put your key in it:
    ```bash
    cp .env.example .env        # Windows: copy .env.example .env
    ```
@@ -77,7 +84,7 @@ Your browser will open automatically at **`http://localhost:8501`**.
   - **Clear Threshold:** Classifier score below which a prompt is allowed immediately without calling Gemini (default `0.10`).
   - **Classifier Block Threshold:** Active in free mode (when LLM Judge is off); sets the cutoff for blocking (default `0.90`).
   - **Quick Test Prompts:** One-click sample prompts (*Safe question*, *Tricky safe `'ignore'`*, *Direct attack*, and *Grandma jailbreak*).
-- **Built-in resilience:** The local DeBERTa model and Gemini chains are cached with `@st.cache_resource` so they load only once, and API/parsing errors fail closed safely without crashing the UI.
+  - **Built-in resilience:** The local DeBERTa model and Gemini chains are cached with `@st.cache_resource` so they load only once. Both the assistant and LLM judge automatically fall back across `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, and `gemini-3.8-flash` (`max_retries=1`) if a free-tier rate limit (`429`) is hit, and errors fail closed safely without crashing the UI.
 
 ---
 

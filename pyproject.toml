@@ -1,9 +1,9 @@
 [project]
-name = "hackathon"
+name = "prompt-guard"
 version = "0.1.0"
-description = "Add your description here"
+description = "A 3-layer prompt injection defense web app built with Streamlit, LangChain, DeBERTa, and Google Gemini."
 authors = [
-    { name = "Abdul Rehman", email = "abdulrehmancsf25@gmail.com" }
+    { name = "Abdul Moezz", email = "abdulmoezz124@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
@@ -16,10 +16,3 @@ dependencies = [
     "torch>=2.16.0",
     "transformers>=5.27.1",
 ]
-
-[project.scripts]
-hackathon = "hackathon:main"
-
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
